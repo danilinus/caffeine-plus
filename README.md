@@ -1,46 +1,51 @@
-<img src="https://github.caffeine-app.net/assets/icon.png" alt="Icon" width="239"/>
+# Caffeine Plus
 
-# Caffeine
-### Don't let your Mac fall asleep.
+Не даёт Mac уснуть, в том числе с закрытой крышкой. Приложение в строке меню, форк [Caffeine](https://github.com/domzilla/Caffeine).
 
-Caffeine is a tiny program that keeps your Mac awake, useful for ensuring that long running tasks aren't interrupted by your computer going to sleep.
+*A fork of Caffeine that can also keep a MacBook running with the lid closed.*
 
-### Installation
+## Что добавлено
 
-Download Caffeine at https://caffeine-app.net and drag it into your Applications folder, then double-click the icon to launch it.
+- «Не гасить дисплей»: можно выключить, тогда экран гаснет, а Mac продолжает работать.
+- «Работать с закрытой крышкой».
+- При заряде ниже 20% режим закрытой крышки выключается (отключается в настройках).
+- Запуск при входе в систему.
 
-### Usage
+В отличие от оригинала, нет автообновления и песочницы.
 
-Caffeine puts a coffee cup icon in the right side of your menu bar. Click the cup to toggle whether Caffeine is active or not -- a full cup means Caffeine will prevent your Mac from automatically going to sleep, dimming the screen or starting screen savers. An empty cup means your Mac will sleep normally.
+## Как пользоваться
 
-<img src="https://github.caffeine-app.net/assets/menubar.png" alt="Menubar" width="277"/>
+Левый клик по чашке включает и выключает режим. Правый клик открывает меню: время работы, галочки и настройки.
 
-For more control, right-click (or ⌘-click) the icon to show the menu. From here, you can access the preferences window or set a timeout if you only need Caffeine to prevent sleep for a little while.
+## Пароль администратора
 
-<img src="https://github.caffeine-app.net/assets/menu.png" alt="Menu" width="293"/>
+При первом включении работы с закрытой крышкой приложение спросит пароль и создаст файл `/etc/sudoers.d/caffeine-<id пользователя>`. Он разрешает без пароля только две команды:
 
-Caffeine is intended to be simple, yet powerful. Options you can configure include whether to start Caffeine automatically every time you start up your Mac, whether Caffeine should activate every time it starts, and a default duration if you always want Caffeine to turn itself off after a set time.
+```
+pmset -a disablesleep 0
+pmset -a disablesleep 1
+```
 
-<img src="https://github.caffeine-app.net/assets/preferences.png" alt="Preferences" width="645"/>
+Чтобы отозвать разрешение, выйдите из приложения и выполните:
 
-### FAQ
+```bash
+sudo rm /etc/sudoers.d/caffeine-$(id -u)
+```
 
-##### Is this the same Caffeine that I've used before?
+Если приложение аварийно завершилось, обычный сон вернётся при следующем запуске.
 
-Yes! Tomas Franzén of Lighthead Software originally developed Caffeine in 2006, and it has been a well known and loved utility for Mac users for many years. Its simplicity has allowed it to continue working perfectly long after active development had ceased.
+> Закрытый ноутбук, который не спит, греется и разряжается. Не убирайте его в сумку в этом режиме.
 
-In 2018, Michael Jones (IntelliScape Computer Solutions) reached out to Tomas to inquire if they could continue development of Caffeine.
+## Сборка
 
-Tomas has graciously provided the source code under an open source license, allowing IntelliScape Computer Solutions to continue developing Caffeine where he left off.
+Нужны macOS 14.6 или новее и Xcode 26. Проверено на Intel.
 
-##### Does this work with macOS 10.x?
+```bash
+./scripts/build.sh
+```
 
-No, this version requires at least macOS 11 (Big Sur). Caffeine for macOS Yosemite or later (including Catalina) is available at: https://www.intelliscapesolutions.com/apps/caffeine/
+Готовое приложение появится в `build/Build/Products/Release/`, скопируйте его в «Программы».
 
-##### How is Caffeine different or better than alternatives (such as Amphetamine, KeepingYouAwake, etc)?
+## Авторы и лицензия
 
-Due to the long period of inactivity for Caffeine, a lot of different and great options have been developed. While the alternatives are great apps and definitely worth your consideration, we believe that Caffeine's power lies in its simplicity and ease of use.
-
-### Support
-
-If you have questions, comments or other feedback get in touch at https://caffeine-app.net/support.
+Caffeine создал Tomas Franzén, дорабатывали Michael Jones и Dominic Rodemer. Изменения Caffeine Plus: Danila Halkevich. Лицензия [MIT](LICENSE).
