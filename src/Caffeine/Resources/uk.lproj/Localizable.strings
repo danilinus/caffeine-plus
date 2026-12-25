@@ -78,3 +78,23 @@
 
 /* Credits shown in the About panel */
 "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nSource code:\nhttps://github.caffeine-app.net" = "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nВихідний код:\nhttps://github.caffeine-app.net";
+
+"Turn off" = "Вимкнути";
+
+"Keep display on" = "Не гасити дисплей";
+
+"Keep running with lid closed" = "Працювати із закритою кришкою";
+
+"Launch at login" = "Запускати під час входу";
+
+"Battery is low" = "Низький заряд акумулятора";
+
+"Lid-closed mode does not start below 20 percent battery." = "Заряд нижче 20%, режим не ввімкнено.";
+
+"Cannot change lid-closed sleep" = "Не вдалося перемкнути сон із закритою кришкою";
+
+"Caffeine needs your password once to control sleep with the lid closed." = "Caffeine один раз потрібен ваш пароль, щоб керувати сном із закритою кришкою.";
+
+"Turn the lid option on again to allow it." = "Увімкніть опцію кришки ще раз, щоб надати дозвіл.";
+
+"Below 20% battery, sleep when the lid is closed" = "При заряді нижче 20% засинати із закритою кришкою";

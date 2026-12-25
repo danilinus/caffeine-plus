@@ -78,3 +78,23 @@
 
 /* Credits shown in the About panel */
 "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nSource code:\nhttps://github.caffeine-app.net" = "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nCódigo fuente:\nhttps://github.caffeine-app.net";
+
+"Turn off" = "Desactivar";
+
+"Keep display on" = "Mantener la pantalla encendida";
+
+"Keep running with lid closed" = "Seguir funcionando con la tapa cerrada";
+
+"Launch at login" = "Abrir al iniciar sesión";
+
+"Battery is low" = "Batería baja";
+
+"Lid-closed mode does not start below 20 percent battery." = "El modo de tapa cerrada no se inicia con menos del 20 % de batería.";
+
+"Cannot change lid-closed sleep" = "No se puede cambiar el reposo con la tapa cerrada";
+
+"Caffeine needs your password once to control sleep with the lid closed." = "Caffeine necesita tu contraseña una vez para controlar el reposo con la tapa cerrada.";
+
+"Turn the lid option on again to allow it." = "Vuelve a activar la opción de la tapa para permitirlo.";
+
+"Below 20% battery, sleep when the lid is closed" = "Con menos del 20 % de batería, reposar al cerrar la tapa";

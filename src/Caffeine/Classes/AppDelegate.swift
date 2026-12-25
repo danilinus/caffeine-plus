@@ -18,6 +18,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUStandardUserDriverDelegat
     )
     private var statusItem: NSStatusItem?
     private var menuBarController: MenuBarController?
+    private var terminationSignal: DispatchSourceSignal?
 
     func applicationDidFinishLaunching(_: Notification) {
         // Create the menu bar controller
@@ -25,6 +26,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUStandardUserDriverDelegat
 
         // Hide the dock icon - this is a menu bar only app
         NSApp.setActivationPolicy(.accessory)
+
+        // Quit properly on `kill`, so the sleep setting gets restored
+        signal(SIGTERM, SIG_IGN)
+        let source = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
+        source.setEventHandler { NSApp.terminate(nil) }
+        source.resume()
+        self.terminationSignal = source
     }
 
     func applicationWillTerminate(_: Notification) {

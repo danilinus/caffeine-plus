@@ -5,6 +5,7 @@
 //  Created by Dominic Rodemer on 11.11.25.
 //
 
+import ServiceManagement
 import SwiftUI
 
 struct PreferencesView: View {
@@ -14,6 +15,8 @@ struct PreferencesView: View {
     @AppStorage(PreferenceKeys.suppressLaunchMessage) private var suppressLaunchMessage = false
     @AppStorage(PreferenceKeys.deactivateOnManualSleep) private var deactivateOnManualSleep = false
     @AppStorage(PreferenceKeys.keepAppsActive) private var keepAppsActive = false
+    @AppStorage(PreferenceKeys.stopOnLowBattery) private var stopOnLowBattery = true
+    @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -73,6 +76,26 @@ struct PreferencesView: View {
 
             // Checkboxes
             VStack(alignment: .leading, spacing: 8) {
+                Toggle(isOn: Binding(
+                    get: { self.launchAtLogin },
+                    set: { enabled in
+                        if enabled {
+                            try? SMAppService.mainApp.register()
+                        } else {
+                            try? SMAppService.mainApp.unregister()
+                        }
+                        self.launchAtLogin = SMAppService.mainApp.status == .enabled
+                    }
+                )) {
+                    Text("Launch at login", comment: "Checkbox in the settings window")
+                }
+                .font(.system(size: 13))
+
+                Toggle(isOn: self.$stopOnLowBattery) {
+                    Text(String(localized: "Below 20% battery, sleep when the lid is closed", comment: "Checkbox in the settings window"))
+                }
+                .font(.system(size: 13))
+
                 Toggle(isOn: self.$activateAtLaunch) {
                     Text("Activate when starting Caffeine", comment: "Checkbox in the settings window")
                 }

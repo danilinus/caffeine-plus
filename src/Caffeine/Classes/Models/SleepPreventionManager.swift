@@ -54,10 +54,10 @@ final class SleepPreventionManager {
     private func refreshSleepAssertion() {
         guard self.isUserSessionActive else { return }
 
-        // Release existing assertion
-        if let assertionID = sleepAssertionID {
-            IOPMAssertionRelease(assertionID)
-        }
+        let previousID = self.sleepAssertionID
+        let type = UserDefaults.standard.bool(forKey: PreferenceKeys.keepDisplayOn)
+            ? kIOPMAssertPreventUserIdleDisplaySleep
+            : kIOPMAssertPreventUserIdleSystemSleep
 
         // Create new assertion
         var assertionID: IOPMAssertionID = 0
@@ -66,18 +66,21 @@ final class SleepPreventionManager {
             comment: "Reason for the sleep assertion, shown by the system, e.g. in pmset"
         ) as CFString
         let result = IOPMAssertionCreateWithDescription(
-            kIOPMAssertPreventUserIdleDisplaySleep as CFString,
+            type as CFString,
             reason,
             nil as CFString?,
             nil as CFString?,
             nil as CFString?,
-            8, // Timeout after 8 seconds
+            15, // Outlives the 10 second refresh interval
             nil as CFString?,
             &assertionID
         )
 
         if result == kIOReturnSuccess {
             self.sleepAssertionID = assertionID
+            if let previousID {
+                IOPMAssertionRelease(previousID)
+            }
         }
     }
 

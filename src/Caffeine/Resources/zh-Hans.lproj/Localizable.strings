@@ -78,3 +78,23 @@
 
 /* Credits shown in the About panel */
 "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nSource code:\nhttps://github.caffeine-app.net" = "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\n源代码：\nhttps://github.caffeine-app.net";
+
+"Turn off" = "关闭";
+
+"Keep display on" = "保持显示器常亮";
+
+"Keep running with lid closed" = "合盖后继续运行";
+
+"Launch at login" = "登录时打开";
+
+"Battery is low" = "电量不足";
+
+"Lid-closed mode does not start below 20 percent battery." = "电量低于 20% 时不会启动合盖模式。";
+
+"Cannot change lid-closed sleep" = "无法更改合盖睡眠设置";
+
+"Caffeine needs your password once to control sleep with the lid closed." = "Caffeine 需要输入一次密码，以控制合盖时的睡眠。";
+
+"Turn the lid option on again to allow it." = "请再次开启合盖选项以授予权限。";
+
+"Below 20% battery, sleep when the lid is closed" = "电量低于 20% 时，合盖即睡眠";

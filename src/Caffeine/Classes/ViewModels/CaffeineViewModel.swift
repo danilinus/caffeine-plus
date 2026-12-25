@@ -22,6 +22,7 @@ class CaffeineViewModel: ObservableObject {
 
     private var timeoutTimer: Timer?
     private var displayTimer: Timer?
+    private var batteryTimer: Timer?
     private var cancellables = Set<AnyCancellable>()
 
     // MARK: - Initialization
@@ -32,6 +33,15 @@ class CaffeineViewModel: ObservableObject {
         self.timeRemaining = nil
 
         self.setupObservers()
+
+        UserDefaults.standard.register(defaults: [
+            PreferenceKeys.keepDisplayOn: true,
+            PreferenceKeys.lidClosed: false,
+            PreferenceKeys.stopOnLowBattery: true,
+        ])
+
+        // Restore normal sleep if the app did not quit cleanly last time
+        LidSleepController.setSleepDisabled(false)
 
         // Check if we should activate at launch
         if UserDefaults.standard.bool(forKey: PreferenceKeys.activateAtLaunch) {
@@ -64,6 +74,19 @@ class CaffeineViewModel: ObservableObject {
         } else {
             let defaultMinutes = UserDefaults.standard.integer(forKey: PreferenceKeys.defaultDuration)
             duration = defaultMinutes > 0 ? TimeInterval(defaultMinutes * 60) : nil
+        }
+
+        if
+            UserDefaults.standard.bool(forKey: PreferenceKeys.lidClosed),
+            UserDefaults.standard.bool(forKey: PreferenceKeys.stopOnLowBattery),
+            LidSleepController.isBatteryLow()
+        {
+            self.deactivate()
+            self.showAlert(
+                String(localized: "Battery is low", comment: "Alert title"),
+                String(localized: "Lid-closed mode does not start below 20 percent battery.", comment: "Alert text")
+            )
+            return
         }
 
         // Cancel existing timers
@@ -109,6 +132,8 @@ class CaffeineViewModel: ObservableObject {
 
         self.isActive = true
         SleepPreventionManager.shared.preventSleep()
+        self.applyLidSetting()
+        self.startBatteryMonitoring()
 
         if UserDefaults.standard.bool(forKey: PreferenceKeys.keepAppsActive) {
             ActivitySimulator.shared.startMonitoring()
@@ -122,6 +147,24 @@ class CaffeineViewModel: ObservableObject {
         self.isActive = false
         SleepPreventionManager.shared.allowSleep()
         ActivitySimulator.shared.stopMonitoring()
+        if !LidSleepController.setSleepDisabled(false) {
+            self.showLidPermissionAlert()
+        }
+    }
+
+    func setKeepDisplayOn(_ enabled: Bool) {
+        UserDefaults.standard.set(enabled, forKey: PreferenceKeys.keepDisplayOn)
+        if self.isActive {
+            SleepPreventionManager.shared.preventSleep()
+        }
+    }
+
+    func setLidClosed(_ enabled: Bool) {
+        if enabled, !self.ensureLidPermission() { return }
+        UserDefaults.standard.set(enabled, forKey: PreferenceKeys.lidClosed)
+        if self.isActive {
+            self.applyLidSetting()
+        }
     }
 
     /// Updates activity simulation based on preference
@@ -199,7 +242,61 @@ class CaffeineViewModel: ObservableObject {
             .store(in: &self.cancellables)
     }
 
+    private func applyLidSetting() {
+        let enabled = UserDefaults.standard.bool(forKey: PreferenceKeys.lidClosed)
+        if enabled, !self.ensureLidPermission() {
+            UserDefaults.standard.set(false, forKey: PreferenceKeys.lidClosed)
+            return
+        }
+        if !LidSleepController.setSleepDisabled(enabled) {
+            UserDefaults.standard.set(false, forKey: PreferenceKeys.lidClosed)
+            self.showLidPermissionAlert()
+        }
+    }
+
+    /// Asks for the password the first time the lid option is used
+    private func ensureLidPermission() -> Bool {
+        if LidSleepController.hasPermission { return true }
+        NSApp.activate(ignoringOtherApps: true)
+        return LidSleepController.requestPermission(prompt: String(
+            localized: "Caffeine needs your password once to control sleep with the lid closed.",
+            comment: "Text of the administrator password dialog"
+        ))
+    }
+
+    private func startBatteryMonitoring() {
+        self.batteryTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
+            DispatchQueue.main.async {
+                guard
+                    UserDefaults.standard.bool(forKey: PreferenceKeys.lidClosed),
+                    UserDefaults.standard.bool(forKey: PreferenceKeys.stopOnLowBattery),
+                    LidSleepController.isBatteryLow() else { return }
+                self?.deactivate()
+            }
+        }
+    }
+
+    private func showLidPermissionAlert() {
+        self.showAlert(
+            String(localized: "Cannot change lid-closed sleep", comment: "Alert title"),
+            String(localized: "Turn the lid option on again to allow it.", comment: "Alert text")
+        )
+    }
+
+    private func showAlert(_ title: String, _ text: String) {
+        // Asynchronously, so a modal alert never blocks a state change halfway
+        DispatchQueue.main.async {
+            NSApp.activate(ignoringOtherApps: true)
+            let alert = NSAlert()
+            alert.messageText = title
+            alert.informativeText = text
+            alert.runModal()
+        }
+    }
+
     private func cancelTimers() {
+        self.batteryTimer?.invalidate()
+        self.batteryTimer = nil
         self.timeoutTimer?.invalidate()
         self.timeoutTimer = nil
         self.displayTimer?.invalidate()
@@ -215,4 +312,7 @@ enum PreferenceKeys {
     static let suppressLaunchMessage = "CASuppressLaunchMessage"
     static let deactivateOnManualSleep = "CADeactivateOnManualSleep"
     static let keepAppsActive = "CAKeepAppsActive"
+    static let keepDisplayOn = "CAKeepDisplayOn"
+    static let lidClosed = "CALidClosed"
+    static let stopOnLowBattery = "CAStopOnLowBattery"
 }

@@ -78,3 +78,23 @@
 
 /* Credits shown in the About panel */
 "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nSource code:\nhttps://github.caffeine-app.net" = "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nBroncode:\nhttps://github.caffeine-app.net";
+
+"Turn off" = "Uitschakelen";
+
+"Keep display on" = "Scherm aan houden";
+
+"Keep running with lid closed" = "Doorgaan met gesloten klep";
+
+"Launch at login" = "Openen bij inloggen";
+
+"Battery is low" = "Batterij bijna leeg";
+
+"Lid-closed mode does not start below 20 percent battery." = "De modus voor gesloten klep start niet onder 20% batterij.";
+
+"Cannot change lid-closed sleep" = "Sluimerstand bij gesloten klep kan niet worden gewijzigd";
+
+"Caffeine needs your password once to control sleep with the lid closed." = "Caffeine heeft eenmalig je wachtwoord nodig om de sluimerstand bij gesloten klep te regelen.";
+
+"Turn the lid option on again to allow it." = "Zet de klepoptie opnieuw aan om dit toe te staan.";
+
+"Below 20% battery, sleep when the lid is closed" = "Onder 20% batterij sluimeren bij gesloten klep";

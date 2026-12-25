@@ -166,6 +166,36 @@ class MenuBarController: NSObject {
         activateForItem.submenu = submenu
         menu.addItem(activateForItem)
 
+        if self.viewModel.isActive {
+            let offItem = NSMenuItem(
+                title: String(localized: "Turn off", comment: "Menu item that deactivates Caffeine"),
+                action: #selector(turnOff(_:)),
+                keyEquivalent: ""
+            )
+            offItem.target = self
+            menu.addItem(offItem)
+        }
+
+        menu.addItem(NSMenuItem.separator())
+
+        let displayItem = NSMenuItem(
+            title: String(localized: "Keep display on", comment: "Checkable menu item"),
+            action: #selector(toggleKeepDisplayOn(_:)),
+            keyEquivalent: ""
+        )
+        displayItem.target = self
+        displayItem.state = UserDefaults.standard.bool(forKey: PreferenceKeys.keepDisplayOn) ? .on : .off
+        menu.addItem(displayItem)
+
+        let lidItem = NSMenuItem(
+            title: String(localized: "Keep running with lid closed", comment: "Checkable menu item"),
+            action: #selector(toggleLidClosed(_:)),
+            keyEquivalent: ""
+        )
+        lidItem.target = self
+        lidItem.state = UserDefaults.standard.bool(forKey: PreferenceKeys.lidClosed) ? .on : .off
+        menu.addItem(lidItem)
+
         menu.addItem(NSMenuItem.separator())
 
         // Preferences
@@ -226,6 +256,21 @@ class MenuBarController: NSObject {
     }
 
     @objc
+    private func turnOff(_: Any?) {
+        self.viewModel.deactivate()
+    }
+
+    @objc
+    private func toggleKeepDisplayOn(_ sender: NSMenuItem) {
+        self.viewModel.setKeepDisplayOn(sender.state != .on)
+    }
+
+    @objc
+    private func toggleLidClosed(_ sender: NSMenuItem) {
+        self.viewModel.setLidClosed(sender.state != .on)
+    }
+
+    @objc
     private func showPreferences(_: Any?) {
         self.showPreferencesWindow()
     }
@@ -245,7 +290,6 @@ class MenuBarController: NSObject {
             let window = NSWindow(contentViewController: hostingController)
             window.title = String(localized: "Welcome to Caffeine", comment: "Title of the settings window")
             window.styleMask = [.titled, .closable]
-            window.setContentSize(NSSize(width: 640, height: 420))
             window.center()
 
             self.preferencesWindow = window

@@ -78,3 +78,23 @@
 
 /* Credits shown in the About panel */
 "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nSource code:\nhttps://github.caffeine-app.net" = "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nCodice sorgente:\nhttps://github.caffeine-app.net";
+
+"Turn off" = "Disattiva";
+
+"Keep display on" = "Mantieni lo schermo acceso";
+
+"Keep running with lid closed" = "Continua a coperchio chiuso";
+
+"Launch at login" = "Apri al login";
+
+"Battery is low" = "Batteria quasi scarica";
+
+"Lid-closed mode does not start below 20 percent battery." = "La modalità a coperchio chiuso non si avvia sotto il 20% di batteria.";
+
+"Cannot change lid-closed sleep" = "Impossibile modificare lo stop a coperchio chiuso";
+
+"Caffeine needs your password once to control sleep with the lid closed." = "Caffeine richiede una volta la tua password per gestire lo stop a coperchio chiuso.";
+
+"Turn the lid option on again to allow it." = "Riattiva l’opzione del coperchio per consentirlo.";
+
+"Below 20% battery, sleep when the lid is closed" = "Sotto il 20% di batteria, vai in stop a coperchio chiuso";

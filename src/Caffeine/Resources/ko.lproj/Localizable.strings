@@ -78,3 +78,23 @@
 
 /* Credits shown in the About panel */
 "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nSource code:\nhttps://github.caffeine-app.net" = "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\n소스 코드:\nhttps://github.caffeine-app.net";
+
+"Turn off" = "끄기";
+
+"Keep display on" = "디스플레이 켜짐 유지";
+
+"Keep running with lid closed" = "덮개를 닫아도 계속 실행";
+
+"Launch at login" = "로그인 시 열기";
+
+"Battery is low" = "배터리 부족";
+
+"Lid-closed mode does not start below 20 percent battery." = "배터리가 20% 미만이면 덮개 닫힘 모드가 시작되지 않습니다.";
+
+"Cannot change lid-closed sleep" = "덮개 닫힘 잠자기 설정을 변경할 수 없음";
+
+"Caffeine needs your password once to control sleep with the lid closed." = "덮개를 닫은 상태의 잠자기를 제어하려면 Caffeine에 암호가 한 번 필요합니다.";
+
+"Turn the lid option on again to allow it." = "허용하려면 덮개 옵션을 다시 켜세요.";
+
+"Below 20% battery, sleep when the lid is closed" = "배터리가 20% 미만이면 덮개를 닫을 때 잠자기";
