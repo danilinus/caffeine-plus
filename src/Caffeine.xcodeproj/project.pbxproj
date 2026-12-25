@@ -7,9 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		F23FEFAF2F9623DB00C445B2 /* DZFoundation in Embed Frameworks */ = {isa = PBXBuildFile; productRef = F2634EAA2F375A5200C56D92 /* DZFoundation */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		F26346032F27633300C56D92 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = F26346022F27633300C56D92 /* Sparkle */; };
-		F2634EAB2F375A5200C56D92 /* DZFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = F2634EAA2F375A5200C56D92 /* DZFoundation */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -19,7 +16,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				F23FEFAF2F9623DB00C445B2 /* DZFoundation in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -56,8 +52,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F26346032F27633300C56D92 /* Sparkle in Frameworks */,
-				F2634EAB2F375A5200C56D92 /* DZFoundation in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -101,8 +95,6 @@
 			);
 			name = Caffeine;
 			packageProductDependencies = (
-				F26346022F27633300C56D92 /* Sparkle */,
-				F2634EAA2F375A5200C56D92 /* DZFoundation */,
 			);
 			productName = Caffeine;
 			productReference = F2F53BA42EC354AE008A08B6 /* Caffeine.app */;
@@ -145,8 +137,6 @@
 			mainGroup = F2F53B9B2EC354AE008A08B6;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				F26346012F27633300C56D92 /* XCRemoteSwiftPackageReference "Sparkle" */,
-				F2634EA92F375A5200C56D92 /* XCRemoteSwiftPackageReference "DZFoundation" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F2F53BA52EC354AE008A08B6 /* Products */;
@@ -321,8 +311,8 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 1.6.4;
-				PRODUCT_BUNDLE_IDENTIFIER = net.domzilla.caffeine;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.caffeine-plus";
+				PRODUCT_NAME = "Caffeine Plus";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -355,8 +345,8 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.6;
 				MARKETING_VERSION = 1.6.4;
-				PRODUCT_BUNDLE_IDENTIFIER = net.domzilla.caffeine;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.caffeine-plus";
+				PRODUCT_NAME = "Caffeine Plus";
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -390,37 +380,6 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		F26346012F27633300C56D92 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sparkle-project/Sparkle";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 2.8.1;
-			};
-		};
-		F2634EA92F375A5200C56D92 /* XCRemoteSwiftPackageReference "DZFoundation" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/domzilla/DZFoundation";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		F26346022F27633300C56D92 /* Sparkle */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F26346012F27633300C56D92 /* XCRemoteSwiftPackageReference "Sparkle" */;
-			productName = Sparkle;
-		};
-		F2634EAA2F375A5200C56D92 /* DZFoundation */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = F2634EA92F375A5200C56D92 /* XCRemoteSwiftPackageReference "DZFoundation" */;
-			productName = DZFoundation;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F2F53B9C2EC354AE008A08B6 /* Project object */;
 }
